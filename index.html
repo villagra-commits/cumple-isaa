@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday 💜💙</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  font-family:'Quicksand', sans-serif;
+  background: linear-gradient(180deg,#e9e3ff,#dff3ff,#ffffff);
+  color:#3a2b55;
+  overflow-x:hidden;
+}
+
+/* HERO */
+.hero{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  position:relative;
+}
+
+h1{
+  font-size:48px;
+  margin:10px;
+}
+
+/* BOTONES PRO */
+button{
+  padding:12px 25px;
+  border:none;
+  border-radius:40px;
+  background:white;
+  box-shadow:0 10px 25px rgba(0,0,0,0.08);
+  cursor:pointer;
+  transition:0.3s;
+  font-weight:600;
+}
+button:hover{
+  transform:scale(1.05);
+  background:#f3f0ff;
+}
+
+/* SECTIONS */
+.section{
+  padding:70px 20px;
+  text-align:center;
+}
+
+/* SNOOPY HEADER (emoji placeholder) */
+.snoopy{
+  font-size:70px;
+}
+
+/* CAKE */
+.cake{
+  font-size:100px;
+}
+.candle{
+  font-size:28px;
+  cursor:pointer;
+  margin:0 5px;
+  transition:0.3s;
+}
+.candle:hover{transform:scale(1.2);}
+
+/* POLAROID */
+.polaroid{
+  display:inline-block;
+  background:white;
+  padding:10px;
+  margin:10px;
+  border-radius:12px;
+  box-shadow:0 15px 30px rgba(0,0,0,0.1);
+  transform:rotate(-2deg);
+}
+
+/* FLOATING CLOUDS */
+.cloud{
+  position:absolute;
+  font-size:20px;
+  opacity:0.6;
+  animation:move 18s linear infinite;
+}
+@keyframes move{
+  from{transform:translateX(-120px);}
+  to{transform:translateX(110vw);}
+}
+
+/* LETTER */
+.envelope{
+  font-size:90px;
+  cursor:pointer;
+}
+.card{
+  background:white;
+  padding:20px;
+  border-radius:18px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.08);
+  max-width:400px;
+  margin:auto;
+}
+
+/* HEARTS */
+.heart{
+  position:fixed;
+  top:-10px;
+  animation:fall linear forwards;
+}
+@keyframes fall{
+  to{transform:translateY(100vh);opacity:0;}
+}
+
+/* FLORES DECOR */
+.flower{
+  font-size:22px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- CLOUDS + FLOWERS -->
+<div class="cloud" style="top:10%">☁️</div>
+<div class="cloud" style="top:25%">🌼</div>
+<div class="cloud" style="top:40%">☁️</div>
+<div class="cloud" style="top:55%">🌼</div>
+
+<!-- HERO -->
+<div class="hero">
+<div class="snoopy">🐶🎁</div>
+<h1>Happy Birthday</h1>
+<p>Para la persona más especial 💜💙</p>
+<button onclick="start()">Entrar ✨</button>
+</div>
+
+<!-- CAKE -->
+<div class="section">
+<h2>🎂 Tu pastel</h2>
+<div class="cake">🎂</div>
+<div>
+<span class="candle" onclick="toggle(this)">🕯️</span>
+<span class="candle" onclick="toggle(this)">🕯️</span>
+<span class="candle" onclick="toggle(this)">🕯️</span>
+<span class="candle" onclick="toggle(this)">🕯️</span>
+</div>
+</div>
+
+<!-- COUNTER -->
+<div class="section">
+<h2>⏳ Días juntos</h2>
+<p id="counter"></p>
+</div>
+
+<!-- PHOTOS -->
+<div class="section">
+<h2>📸 Nuestras fotitos juntos</h2>
+<div class="polaroid">foto 1</div>
+<div class="polaroid">foto 2</div>
+<div class="polaroid">foto 3</div>
+</div>
+
+<!-- LIKE CLOUDS -->
+<div class="section">
+<h2>☁️ Cosas que me gustan de ti</h2>
+<p>☁️ Tu sonrisa</p>
+<p>🌼 Tu forma de ser</p>
+<p>☁️ Tu abrazo</p>
+<p>🌼 Todo de ti</p>
+</div>
+
+<!-- FLOWER MESSAGE -->
+<div class="section">
+<h2>🌸 Para ti</h2>
+<p class="flower">🌸 Eres mi lugar favorito 🌸</p>
+<p class="flower">🌼 Te amo infinito 🌼</p>
+<p class="flower">🌸 Gracias por existir 🌸</p>
+</div>
+
+<!-- LETTER -->
+<div class="section">
+<h2>💌 Carta</h2>
+<div class="envelope" onclick="openLetter()">✉️</div>
+<div id="letter" class="card" style="display:none;">
+Te amo muchísimo 💜💙<br><br>
+Gracias por hacerme feliz todos los días 🐶✨
+</div>
+</div>
+
+<!-- MUSIC -->
+<div class="section">
+<h2>🎵 Nuestra canción</h2>
+<audio controls>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+</div>
+
+<script>
+
+/* START */
+function start(){
+  hearts();
+}
+
+/* CANDLES */
+function toggle(el){
+  el.innerHTML = el.innerHTML==="🕯️" ? "💨" : "🕯️";
+}
+
+/* LETTER */
+function openLetter(){
+  document.getElementById("letter").style.display="block";
+}
+
+/* COUNTER */
+let startDate = new Date("2024-01-01");
+setInterval(()=>{
+  let now = new Date();
+  let diff = now - startDate;
+  let days = Math.floor(diff/(1000*60*60*24));
+  document.getElementById("counter").innerHTML = days + " días juntos 💜💙";
+},1000);
+
+/* HEARTS */
+function hearts(){
+  setInterval(()=>{
+    let h=document.createElement("div");
+    h.classList.add("heart");
+    h.innerHTML="💜";
+    h.style.left=Math.random()*100+"vw";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+  },200);
+}
+
+</script>
+
+</body>
+</html>
